@@ -1,21 +1,68 @@
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "nova-analytics-service"
 version = "0.1.0"
 description = "Analytics and Machine Learning service for NovaMarket"
+readme = "README.md"
 requires-python = ">=3.14"
+license = "Apache-2.0"
 dependencies = [
-    "fastapi==0.141.1",
-    "uvicorn==0.53.0",
-    "pika==1.4.4",
-    "psycopg[binary]==3.3.6",
-    "sqlalchemy==2.0.54",
-    "polars==1.44.2",
-    "numpy==2.5.3",
-    "scikit-learn==1.9.1",
-    "pydantic-settings==2.15.0",
+    # API
+    "fastapi>=0.120",
+    "uvicorn[standard]>=0.38",
+    "pydantic>=2.11",
+    "pydantic-settings>=2.6",
+
+    # Database
+    "sqlalchemy[asyncio]>=2.0",
+    "psycopg[binary]>=3.2",
+    "asyncpg>=0.30",
+
+    # Data science
+    "numpy>=2.3",
+    "pandas>=2.3",
+
+    # Machine learning
+    "scikit-learn>=1.7",
+
+    # Messaging and caching
+    "aio-pika>=9.5",
+    "redis[hiredis]>=6.0",
 ]
 
-[dependency-groups]
+[project.optional-dependencies]
 dev = [
-    "pytest==9.1.1",
+    "pytest>=8.3",
+    "pytest-asyncio>=1.0",
+    "httpx>=0.28",
+    "ruff>=0.14",
+    "mypy>=1.15",
 ]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+namespaces = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.14"
+warn_return_any = true
+warn_unused_configs = true
