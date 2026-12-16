@@ -145,7 +145,6 @@ flowchart TD
 | TimescaleDB | Time-series analytics |
 | SQLAlchemy | Database access and ORM |
 | Psycopg | PostgreSQL driver |
-| asyncpg | Asynchronous PostgreSQL access |
 
 ### 📈 Data Science
 
